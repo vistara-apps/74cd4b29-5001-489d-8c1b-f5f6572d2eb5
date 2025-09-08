@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "TokenForge",
+    "subtitle": "Built with Zara",
+    "description": "TokenForge is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://74cd4b295001489d8c1bf5f6572d2eb5-eeal.vercel.app",
+    "splashImageUrl": "https://74cd4b295001489d8c1bf5f6572d2eb5-eeal.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://74cd4b295001489d8c1bf5f6572d2eb5-eeal.vercel.app/image.png",
+    "tagline": "TokenForge",
+    "screenshotUrls": [
+      "https://74cd4b295001489d8c1bf5f6572d2eb5-eeal.vercel.app/screenshot.png",
+      "https://74cd4b295001489d8c1bf5f6572d2eb5-eeal.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://74cd4b295001489d8c1bf5f6572d2eb5-eeal.vercel.app/api/webhook"
+  }
+}
