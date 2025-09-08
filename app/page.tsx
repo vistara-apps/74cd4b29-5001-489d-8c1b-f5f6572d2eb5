@@ -9,6 +9,8 @@ import { ProjectCard } from '@/components/dashboard/ProjectCard';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { TokenCreationForm } from '@/components/forms/TokenCreationForm';
+import { X402PaymentFlow } from '@/components/payment/X402PaymentFlow';
+import { X402Test } from '@/components/test/X402Test';
 import { MOCK_DATA } from '@/lib/constants';
 import { type TokenCreationForm as TokenForm } from '@/lib/types';
 import { 
@@ -23,27 +25,87 @@ import {
 export default function HomePage() {
   const [activeView, setActiveView] = useState('dashboard');
   const [isCreating, setIsCreating] = useState(false);
+  const [tokenFormData, setTokenFormData] = useState<TokenForm | null>(null);
+  const [showPayment, setShowPayment] = useState(false);
   
   const handleCreateToken = async (data: TokenForm) => {
     console.log('Creating token:', data);
-    // Simulate deployment
+    setTokenFormData(data);
+    setShowPayment(true);
+  };
+
+  const handlePaymentSuccess = (transactionHash: string) => {
+    console.log('Payment successful:', transactionHash);
+    // Now proceed with token deployment
     setIsCreating(true);
     setTimeout(() => {
       setIsCreating(false);
+      setShowPayment(false);
+      setTokenFormData(null);
       setActiveView('dashboard');
       // Show success notification
     }, 3000);
+  };
+
+  const handlePaymentError = (error: string) => {
+    console.error('Payment failed:', error);
+    // Handle payment error
   };
   
   const renderContent = () => {
     switch (activeView) {
       case 'create':
         return (
-          <div className="max-w-4xl mx-auto">
-            <TokenCreationForm 
-              onSubmit={handleCreateToken}
-              loading={isCreating}
-            />
+          <div className="max-w-4xl mx-auto space-y-8">
+            {!showPayment ? (
+              <TokenCreationForm 
+                onSubmit={handleCreateToken}
+                loading={isCreating}
+              />
+            ) : (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Token Preview */}
+                <Card variant="elevated">
+                  <h3 className="text-lg font-semibold text-text-primary mb-4">Token Preview</h3>
+                  {tokenFormData && (
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-text-secondary">Name:</span>
+                        <span className="text-text-primary font-medium">{tokenFormData.name}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-text-secondary">Symbol:</span>
+                        <span className="text-text-primary font-medium">{tokenFormData.symbol}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-text-secondary">Supply:</span>
+                        <span className="text-text-primary font-medium">
+                          {Number(tokenFormData.initialSupply).toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-text-secondary">Decimals:</span>
+                        <span className="text-text-primary font-medium">{tokenFormData.decimals}</span>
+                      </div>
+                    </div>
+                  )}
+                </Card>
+
+                {/* Payment Flow */}
+                <X402PaymentFlow
+                  amount="0.01"
+                  recipient="0x742d35Cc6634C0532925a3b8D4C9db96C4b4c8e6" // Example recipient
+                  description={`Deploy ${tokenFormData?.name || 'Token'} Contract`}
+                  onPaymentSuccess={handlePaymentSuccess}
+                  onPaymentError={handlePaymentError}
+                />
+              </div>
+            )}
+
+            {/* Add test component for development */}
+            <div className="mt-8">
+              <X402Test />
+            </div>
           </div>
         );
         
