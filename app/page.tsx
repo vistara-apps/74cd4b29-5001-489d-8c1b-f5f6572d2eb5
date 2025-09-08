@@ -9,6 +9,11 @@ import { ProjectCard } from '@/components/dashboard/ProjectCard';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { TokenCreationForm } from '@/components/forms/TokenCreationForm';
+import { ToastContainer } from '@/components/ui/Toast';
+import { LoadingOverlay } from '@/components/ui/LoadingSpinner';
+import { SkeletonGrid, SkeletonMetricCard } from '@/components/ui/SkeletonLoader';
+import { EmptyState } from '@/components/dashboard/EmptyState';
+import { useToast } from '@/lib/hooks/useToast';
 import { MOCK_DATA } from '@/lib/constants';
 import { type TokenCreationForm as TokenForm } from '@/lib/types';
 import { 
@@ -23,16 +28,38 @@ import {
 export default function HomePage() {
   const [activeView, setActiveView] = useState('dashboard');
   const [isCreating, setIsCreating] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const toast = useToast();
   
   const handleCreateToken = async (data: TokenForm) => {
     console.log('Creating token:', data);
-    // Simulate deployment
+    
+    // Simulate deployment with toast notifications
     setIsCreating(true);
-    setTimeout(() => {
-      setIsCreating(false);
+    
+    try {
+      // Show loading toast
+      const loadingToastId = toast.info('Deploying token contract...', 'This may take a few moments', 0);
+      
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      
+      // Remove loading toast and show success
+      toast.removeToast(loadingToastId);
+      toast.success(
+        'Token deployed successfully!', 
+        `${data.name} (${data.symbol}) has been deployed to Base network`
+      );
+      
       setActiveView('dashboard');
-      // Show success notification
-    }, 3000);
+    } catch (error) {
+      toast.error(
+        'Deployment failed', 
+        'There was an error deploying your token. Please try again.'
+      );
+    } finally {
+      setIsCreating(false);
+    }
   };
   
   const renderContent = () => {
@@ -58,16 +85,32 @@ export default function HomePage() {
               </Button>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {MOCK_DATA.projects.map((project) => (
-                <ProjectCard
-                  key={project.projectId}
-                  project={project}
-                  onManage={(id) => console.log('Manage project:', id)}
-                  onCreatePresale={(id) => console.log('Create presale:', id)}
-                />
-              ))}
-            </div>
+            {MOCK_DATA.projects.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {MOCK_DATA.projects.map((project) => (
+                  <ProjectCard
+                    key={project.projectId}
+                    project={project}
+                    onManage={(id) => {
+                      toast.info('Project management', `Managing project ${id}`);
+                    }}
+                    onCreatePresale={(id) => {
+                      toast.info('Creating presale', `Setting up presale for project ${id}`);
+                    }}
+                  />
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                icon={Coins}
+                title="No projects yet"
+                description="Create your first token project to get started with TokenForge. Deploy custom ERC-20 tokens on Base network with just a few clicks."
+                action={{
+                  label: "Create Your First Token",
+                  onClick: () => setActiveView('create')
+                }}
+              />
+            )}
           </div>
         );
         
@@ -136,16 +179,32 @@ export default function HomePage() {
                 </Button>
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {MOCK_DATA.projects.slice(0, 3).map((project) => (
-                  <ProjectCard
-                    key={project.projectId}
-                    project={project}
-                    onManage={(id) => console.log('Manage project:', id)}
-                    onCreatePresale={(id) => console.log('Create presale:', id)}
-                  />
-                ))}
-              </div>
+              {MOCK_DATA.projects.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {MOCK_DATA.projects.slice(0, 3).map((project) => (
+                    <ProjectCard
+                      key={project.projectId}
+                      project={project}
+                      onManage={(id) => {
+                        toast.info('Project management', `Managing project ${id}`);
+                      }}
+                      onCreatePresale={(id) => {
+                        toast.info('Creating presale', `Setting up presale for project ${id}`);
+                      }}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <EmptyState
+                  icon={Coins}
+                  title="No projects yet"
+                  description="Get started by creating your first token project. TokenForge makes it easy to deploy custom ERC-20 tokens on Base network."
+                  action={{
+                    label: "Create Your First Token",
+                    onClick: () => setActiveView('create')
+                  }}
+                />
+              )}
             </div>
           </div>
         );
@@ -168,10 +227,18 @@ export default function HomePage() {
           />
           
           <main className="p-6">
-            {renderContent()}
+            <LoadingOverlay isLoading={isLoading} text="Loading...">
+              {renderContent()}
+            </LoadingOverlay>
           </main>
         </div>
       </div>
+      
+      {/* Toast notifications */}
+      <ToastContainer 
+        toasts={toast.toasts} 
+        onClose={toast.removeToast} 
+      />
     </FrameWrapper>
   );
 }

@@ -4,61 +4,218 @@
 
 @layer base {
   * {
-    @apply border-gray-700;
+    @apply border-border;
   }
   
   body {
-    @apply bg-bg text-text-primary;
+    @apply bg-bg text-text-primary antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
   
   html {
     scroll-behavior: smooth;
   }
+  
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-bg;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-bg;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border-light;
+  }
 }
 
 @layer components {
+  /* Glass morphism components */
   .glass-card {
-    @apply bg-surface/80 backdrop-blur-sm border border-gray-700/50;
+    @apply bg-surface/80 backdrop-blur-md border border-border/50 shadow-card;
   }
   
+  .glass-card-hover {
+    @apply glass-card hover:bg-surface-hover/80 hover:shadow-card-hover transition-all duration-200;
+  }
+  
+  /* Button variants */
   .btn-primary {
-    @apply bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary/90 transition-all duration-200 shadow-lg hover:shadow-xl;
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-600 
+           focus:bg-primary-600 focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-bg
+           active:bg-primary-700 transition-all duration-200 shadow-lg hover:shadow-xl
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary;
   }
   
   .btn-secondary {
-    @apply bg-surface text-text-primary px-6 py-3 rounded-lg font-medium hover:bg-surface/80 transition-all duration-200 border border-gray-700;
+    @apply bg-surface text-text-primary px-6 py-3 rounded-lg font-medium hover:bg-surface-hover 
+           focus:bg-surface-hover focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-bg
+           active:bg-surface-active border border-border transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-surface;
   }
   
   .btn-outline {
-    @apply border border-gray-700 text-text-primary px-6 py-3 rounded-lg font-medium hover:bg-surface/50 transition-all duration-200;
+    @apply border border-border text-text-primary px-6 py-3 rounded-lg font-medium 
+           hover:bg-surface/50 hover:border-border-light
+           focus:bg-surface/50 focus:border-accent focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-bg
+           active:bg-surface/70 transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent;
   }
   
+  .btn-destructive {
+    @apply bg-error text-white px-6 py-3 rounded-lg font-medium hover:bg-error-dark 
+           focus:bg-error-dark focus:ring-2 focus:ring-error/50 focus:ring-offset-2 focus:ring-offset-bg
+           active:bg-error-dark transition-all duration-200 shadow-lg hover:shadow-xl
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-error;
+  }
+  
+  /* Input field styles */
   .input-field {
-    @apply bg-surface border border-gray-700 rounded-lg px-4 py-3 text-text-primary placeholder-text-secondary focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all duration-200;
+    @apply bg-surface border border-border rounded-lg px-4 py-3 text-text-primary 
+           placeholder-text-muted focus:border-accent focus:ring-2 focus:ring-accent/20 
+           hover:border-border-light transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-border;
   }
   
+  .input-field-error {
+    @apply input-field border-error focus:border-error focus:ring-error/20;
+  }
+  
+  /* Card components */
   .metric-card {
-    @apply glass-card p-6 hover:bg-surface/90 transition-all duration-200;
+    @apply glass-card-hover p-6;
   }
   
+  .project-card {
+    @apply glass-card-hover p-6 group;
+  }
+  
+  /* Navigation styles */
   .sidebar-item {
-    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface/50 transition-all duration-200;
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary 
+           hover:text-text-primary hover:bg-surface-hover 
+           focus:text-text-primary focus:bg-surface-hover focus:outline-none
+           active:bg-surface-active transition-all duration-200 cursor-pointer;
   }
   
   .sidebar-item.active {
-    @apply text-text-primary bg-surface;
+    @apply text-text-primary bg-surface-active border-r-2 border-accent;
+  }
+  
+  /* Loading states */
+  .skeleton {
+    @apply bg-surface animate-pulse rounded;
+  }
+  
+  .skeleton-text {
+    @apply skeleton h-4 w-full;
+  }
+  
+  .skeleton-title {
+    @apply skeleton h-6 w-3/4;
+  }
+  
+  .skeleton-avatar {
+    @apply skeleton h-10 w-10 rounded-full;
+  }
+  
+  /* Status indicators */
+  .status-success {
+    @apply bg-success/10 text-success border border-success/20 px-2 py-1 rounded-md text-sm font-medium;
+  }
+  
+  .status-warning {
+    @apply bg-warning/10 text-warning border border-warning/20 px-2 py-1 rounded-md text-sm font-medium;
+  }
+  
+  .status-error {
+    @apply bg-error/10 text-error border border-error/20 px-2 py-1 rounded-md text-sm font-medium;
+  }
+  
+  /* Progress indicators */
+  .progress-bar {
+    @apply w-full bg-surface rounded-full h-2 overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-primary to-accent transition-all duration-300 ease-out;
   }
 }
 
 @layer utilities {
+  /* Text gradients */
   .text-gradient {
     @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
   }
   
+  .text-gradient-success {
+    @apply bg-gradient-to-r from-success to-success-light bg-clip-text text-transparent;
+  }
+  
+  /* Border gradients */
   .border-gradient {
     background: linear-gradient(hsl(220 20% 15%), hsl(220 20% 15%)) padding-box,
                 linear-gradient(90deg, hsl(240 80% 50%), hsl(180 70% 45%)) border-box;
     border: 1px solid transparent;
+  }
+  
+  .border-gradient-vertical {
+    background: linear-gradient(hsl(220 20% 15%), hsl(220 20% 15%)) padding-box,
+                linear-gradient(180deg, hsl(240 80% 50%), hsl(180 70% 45%)) border-box;
+    border: 1px solid transparent;
+  }
+  
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.2s cubic-bezier(0.22,1,0.36,1);
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s cubic-bezier(0.22,1,0.36,1);
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.2s cubic-bezier(0.22,1,0.36,1);
+  }
+  
+  /* Interactive states */
+  .interactive {
+    @apply transition-all duration-200 cursor-pointer;
+  }
+  
+  .interactive:hover {
+    @apply transform scale-[1.02];
+  }
+  
+  .interactive:active {
+    @apply transform scale-[0.98];
+  }
+  
+  /* Accessibility helpers */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* Focus trap for modals */
+  .focus-trap {
+    @apply focus:outline-none focus:ring-2 focus:ring-accent/60 focus:ring-offset-2 focus:ring-offset-bg;
   }
 }

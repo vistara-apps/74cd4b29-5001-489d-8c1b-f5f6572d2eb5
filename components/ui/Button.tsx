@@ -17,10 +17,10 @@ export function Button({
   const baseClasses = 'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg disabled:opacity-50 disabled:cursor-not-allowed';
   
   const variants = {
-    primary: 'bg-primary text-white hover:bg-primary/90 focus:ring-primary/50 shadow-lg hover:shadow-xl',
-    secondary: 'bg-surface text-text-primary hover:bg-surface/80 border border-gray-700 focus:ring-accent/50',
-    destructive: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500/50 shadow-lg hover:shadow-xl',
-    outline: 'border border-gray-700 text-text-primary hover:bg-surface/50 focus:ring-accent/50',
+    primary: 'bg-primary text-white hover:bg-primary-600 focus:bg-primary-600 focus:ring-primary/50 active:bg-primary-700 shadow-lg hover:shadow-xl disabled:hover:bg-primary',
+    secondary: 'bg-surface text-text-primary hover:bg-surface-hover focus:bg-surface-hover border border-border focus:ring-accent/50 active:bg-surface-active disabled:hover:bg-surface',
+    destructive: 'bg-error text-white hover:bg-error-dark focus:bg-error-dark focus:ring-error/50 active:bg-error-dark shadow-lg hover:shadow-xl disabled:hover:bg-error',
+    outline: 'border border-border text-text-primary hover:bg-surface/50 hover:border-border-light focus:bg-surface/50 focus:border-accent focus:ring-accent/50 active:bg-surface/70 disabled:hover:bg-transparent disabled:hover:border-border',
   };
   
   const sizes = {
